@@ -1,0 +1,66 @@
+{
+  "governing_org": "",
+  "issuing_org": "CÔNG TY TNHH MẪU VBC",
+  "doc_number": "01/2026/QĐ-VBC",
+  "location": "Hà Nội",
+  "date_str": "ngày 18 tháng 12 năm 2026",
+  "doc_type": "QUYẾT ĐỊNH",
+  "subject": "Về việc ban hành Quy chế quản lý tài liệu nội bộ",
+  "body_paragraphs": [
+    {
+      "text": "GIÁM ĐỐC CÔNG TY TNHH MẪU VBC",
+      "align": "center",
+      "bold": true,
+      "indent": false
+    },
+    {
+      "text": "Căn cứ Luật Doanh nghiệp số 59/2020/QH14 ngày 17 tháng 6 năm 2020;",
+      "align": "both",
+      "italic": true,
+      "indent": true
+    },
+    {
+      "text": "Căn cứ Điều lệ tổ chức và hoạt động của Công ty TNHH Mẫu VBC (MST: 0100000000);",
+      "align": "both",
+      "italic": true,
+      "indent": true
+    },
+    {
+      "text": "Xét đề nghị của Trưởng phòng Hành chính - Nhân sự,",
+      "align": "both",
+      "italic": true,
+      "indent": true
+    },
+    {
+      "text": "QUYẾT ĐỊNH:",
+      "align": "center",
+      "bold": true,
+      "indent": false
+    },
+    {
+      "text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế quản lý và lưu trữ tài liệu hành chính nội bộ theo tiêu chuẩn Nghị định 30/2020/NĐ-CP.",
+      "align": "both",
+      "bold_prefix": "Điều 1.",
+      "indent": true
+    },
+    {
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày ký. Các bộ phận chuyên môn có trách nhiệm triển khai thực hiện đồng bộ trên toàn hệ thống.",
+      "align": "both",
+      "bold_prefix": "Điều 2.",
+      "indent": true
+    },
+    {
+      "text": "Điều 3. Trưởng phòng Hành chính - Nhân sự, Kế toán trưởng và các cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "align": "both",
+      "bold_prefix": "Điều 3.",
+      "indent": true
+    }
+  ],
+  "recipients": [
+    "Như Điều 3;",
+    "Lưu: VT, HCNS."
+  ],
+  "signer_role": "GIÁM ĐỐC",
+  "signer_name": "Nguyễn Văn A",
+  "font_size_pt": 14
+}

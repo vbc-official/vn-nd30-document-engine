@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>{{DOC_TYPE}} - {{DOC_NUMBER}}</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 22mm 18mm 22mm 32mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e5e7eb;
+      font-family: "Times New Roman", Times, serif;
+      font-size: {{FONT_SIZE_PT}}pt;
+      color: #000000;
+      line-height: 1.35;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 12mm auto;
+      padding: 22mm 18mm 22mm 32mm;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .header-grid {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14pt;
+    }
+    .header-left, .header-right {
+      display: table-cell;
+      vertical-align: top;
+      text-align: center;
+    }
+    .header-left {
+      width: 42%;
+    }
+    .header-right {
+      width: 58%;
+    }
+    .governing-org {
+      font-size: 12pt;
+      text-transform: uppercase;
+    }
+    .issuing-org {
+      font-size: 12.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .quoc-hieu {
+      font-size: 12.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .tieu-ngu {
+      font-size: 13.5pt;
+      font-weight: bold;
+    }
+    .rule-short {
+      width: 45%;
+      margin: 3pt auto 6pt auto;
+      border: 0;
+      border-top: 1px solid #000000;
+    }
+    .rule-motto {
+      width: 65%;
+      margin: 3pt auto 6pt auto;
+      border: 0;
+      border-top: 1px solid #000000;
+    }
+    .doc-number {
+      font-size: 13pt;
+    }
+    .doc-date {
+      font-size: 13pt;
+      font-style: italic;
+    }
+    .title-block {
+      text-align: center;
+      margin: 12pt 0 14pt 0;
+    }
+    .doc-type {
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 2pt;
+    }
+    .doc-subject {
+      font-size: 14pt;
+      font-weight: bold;
+    }
+    .rule-subject {
+      width: 30%;
+      margin: 6pt auto 0 auto;
+      border: 0;
+      border-top: 1px solid #000000;
+    }
+    .body-content p {
+      margin: 0 0 6pt 0;
+    }
+    .align-center { text-align: center; }
+    .align-both { text-align: justify; }
+    .align-left { text-align: left; }
+    .indent { text-indent: 10mm; }
+    .bold { font-weight: bold; }
+    .italic { font-style: italic; }
+    .footer-grid {
+      display: table;
+      width: 100%;
+      margin-top: 18pt;
+      page-break-inside: avoid;
+    }
+    .recipients-col, .signature-col {
+      display: table-cell;
+      vertical-align: top;
+    }
+    .recipients-col {
+      width: 48%;
+      font-size: 11pt;
+    }
+    .recipients-title {
+      font-size: 12pt;
+      font-weight: bold;
+      font-style: italic;
+      margin-bottom: 2pt;
+    }
+    .recipient-item {
+      margin: 0;
+      line-height: 1.25;
+    }
+    .signature-col {
+      width: 52%;
+      text-align: center;
+    }
+    .signer-role {
+      font-size: 13.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .signature-space {
+      height: 54pt;
+    }
+    .signer-name {
+      font-size: 13.5pt;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header-grid">
+      <div class="header-left">
+        {{GOVERNING_ORG_HTML}}
+        <div class="issuing-org">{{ISSUING_ORG}}</div>
+        <hr class="rule-short">
+        <div class="doc-number">Số: {{DOC_NUMBER}}</div>
+      </div>
+      <div class="header-right">
+        <div class="quoc-hieu">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+        <div class="tieu-ngu">Độc lập - Tự do - Hạnh phúc</div>
+        <hr class="rule-motto">
+        <div class="doc-date">{{LOCATION}}, {{DATE_STR}}</div>
+      </div>
+    </div>
+
+    <div class="title-block">
+      {{DOC_TYPE_HTML}}
+      <div class="doc-subject">{{SUBJECT}}</div>
+      <hr class="rule-subject">
+    </div>
+
+    <div class="body-content">
+      {{BODY_HTML}}
+    </div>
+
+    <div class="footer-grid">
+      <div class="recipients-col">
+        <div class="recipients-title">Nơi nhận:</div>
+        {{RECIPIENTS_HTML}}
+      </div>
+      <div class="signature-col">
+        <div class="signer-role">{{SIGNER_ROLE}}</div>
+        <div class="signature-space"></div>
+        <div class="signer-name">{{SIGNER_NAME}}</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

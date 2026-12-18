@@ -1,0 +1,20 @@
+{
+  "name": "vn-nd30-document-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Vietnam administrative document formatting engine (Nghi dinh 30/2020/ND-CP) with pure Python OOXML .docx builder, compliance auditor, and A4 HTML print export.",
+  "author": "VBC",
+  "license": "MIT",
+  "repository": "https://github.com/vbc-official/vn-nd30-document-engine",
+  "keywords": [
+    "vietnam",
+    "nd30",
+    "nghi-dinh-30",
+    "docx",
+    "ooxml",
+    "administrative-document",
+    "a4"
+  ],
+  "skills": [
+    "skills/vn-nd30-document-engine"
+  ]
+}
