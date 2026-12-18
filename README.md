@@ -1,48 +1,48 @@
 # vn-nd30-document-engine
 
-Zero-dependency Vietnam administrative document formatting engine conforming to **Nghi dinh 30/2020/ND-CP** (Phu luc I).
+Động cơ định dạng và kiểm định văn bản hành chính Việt Nam không phụ thuộc thư viện ngoài, tuân thủ **Nghị định 30/2020/NĐ-CP** (Phụ lục I).
 
-## Capabilities
+## Tính năng chính
 
-- **Pure Python OOXML Builder (`scripts/build_nd30_docx.py`)**: Generates valid, Microsoft Word-compatible A4 `.docx` documents using only Python 3.12 standard library (`zipfile` + `xml.etree.ElementTree`, zero `python-docx` dependency).
-- **Pure Python OOXML Auditor (`scripts/audit_nd30_docx.py`)**: Inspects any `.docx` archive (`word/document.xml`, `word/styles.xml`, `word/header*.xml`) and verifies A4 page size, ND 30 margins, `Times New Roman` font, `13pt - 14pt` body size, and `differentFirstPage` centered page numbering.
-- **Spec Validator (`scripts/nd30_spec_check.ts`)**: Node.js v26 native TypeScript validator for JSON document specifications.
-- **A4 HTML Print Preview (`scripts/nd30_html_export.js`)**: Renders JSON document specifications into print-ready A4 HTML using `templates/nd30-a4-template.html`.
-- **Shell & PowerShell Wrappers**: `scripts/run_nd30.sh` (POSIX Bash) and `scripts/Invoke-Nd30Engine.ps1` (Windows PowerShell).
+- **Trình tạo OOXML thuần Python (`scripts/build_nd30_docx.py`)**: Tạo file `.docx` khổ A4 tương thích Microsoft Word chỉ bằng thư viện chuẩn Python 3.12 (`zipfile` và `xml.etree.ElementTree`, không cần `python-docx`).
+- **Trình kiểm định OOXML thuần Python (`scripts/audit_nd30_docx.py`)**: Kiểm tra trực tiếp các thành phần bên trong file `.docx` (`word/document.xml`, `word/styles.xml`, `word/header*.xml`) về kích thước trang A4, lề chuẩn NĐ 30, phông chữ `Times New Roman`, cỡ chữ nội dung `13pt - 14pt` và đánh số trang căn giữa phía trên có ẩn trang đầu (`differentFirstPage`).
+- **Trình kiểm tra cấu trúc đặc tả (`scripts/nd30_spec_check.ts`)**: Công cụ Node.js v26 TypeScript gốc kiểm tra tính hợp lệ của file JSON đặc tả văn bản.
+- **Xuất bản xem trước HTML khổ A4 (`scripts/nd30_html_export.js`)**: Kết xuất JSON đặc tả văn bản thành HTML chuẩn in ấn khổ A4 dựa trên mẫu `templates/nd30-a4-template.html`.
+- **Script hỗ trợ đa nền tảng**: `scripts/run_nd30.sh` (POSIX Bash) và `scripts/Invoke-Nd30Engine.ps1` (Windows PowerShell).
 
-## Quick Start
+## Hướng dẫn nhanh
 
-### 1. Validate a Document Spec
+### 1. Kiểm tra file JSON đặc tả văn bản
 
 ```bash
 node scripts/nd30_spec_check.ts -i templates/sample-quyet-dinh.json
 ```
 
-### 2. Build an ND 30/2020/ND-CP `.docx`
+### 2. Tạo file `.docx` chuẩn Nghị định 30/2020/NĐ-CP
 
 ```bash
 python scripts/build_nd30_docx.py -i templates/sample-quyet-dinh.json -o output.docx
 ```
 
-### 3. Audit a `.docx` for ND 30 Compliance
+### 3. Kiểm định tuân thủ thể thức `.docx`
 
 ```bash
 python scripts/audit_nd30_docx.py output.docx
 ```
 
-### 4. Export A4 HTML Print Preview
+### 4. Xuất HTML xem trước để in khổ A4
 
 ```bash
 node scripts/nd30_html_export.js -i templates/sample-quyet-dinh.json -o preview.html
 ```
 
-## Layout Defaults (Nghi dinh 30/2020/ND-CP)
+## Thông số bố cục mặc định (Nghị định 30/2020/NĐ-CP)
 
-- **Paper**: A4 (`210mm x 297mm`, `11906 x 16838` twips)
-- **Margins**: Top `22mm` (`1247` twips), Bottom `22mm` (`1247` twips), Left `32mm` (`1814` twips), Right `18mm` (`1021` twips)
-- **Font**: `Times New Roman`, `13pt` or `14pt` (`w:sz` = `26` or `28`), `#000000`
-- **Page Numbering**: Centered at top margin (`differentFirstPage` enabled so page 1 is hidden)
+- **Khổ giấy**: A4 (`210mm x 297mm`, `11906 x 16838` twips)
+- **Canh lề**: Trên `22mm` (`1247` twips), Dưới `22mm` (`1247` twips), Trái `32mm` (`1814` twips), Phải `18mm` (`1021` twips)
+- **Phông chữ**: `Times New Roman`, cỡ `13pt` hoặc `14pt` (`w:sz` = `26` hoặc `28`), màu `#000000`
+- **Số trang**: Căn giữa ở lề trên (bật `differentFirstPage` để ẩn số trang ở trang 1)
 
-## License
+## Giấy phép
 
-MIT License (c) 2026 VBC
+Giấy phép MIT (c) 2026 Cộng đồng Doanh nghiệp Việt Nam (VBC).

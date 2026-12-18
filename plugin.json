@@ -1,8 +1,9 @@
 {
   "name": "vn-nd30-document-engine",
+  "displayName": "Động cơ Soạn thảo & Kiểm định Văn bản Chuẩn Nghị định 30/2020/NĐ-CP",
   "version": "1.0.0",
-  "description": "Zero-dependency Vietnam administrative document formatting engine (Nghi dinh 30/2020/ND-CP) with pure Python OOXML .docx builder, compliance auditor, and A4 HTML print export.",
-  "author": "VBC",
+  "description": "Động cơ định dạng văn bản hành chính Việt Nam chuẩn Nghị định 30/2020/NĐ-CP: tạo .docx khổ A4 bằng Python stdlib OOXML, kiểm định file .docx và xuất HTML in A4.",
+  "author": "Cộng đồng Doanh nghiệp Việt Nam (VBC)",
   "license": "MIT",
   "repository": "https://github.com/vbc-official/vn-nd30-document-engine",
   "keywords": [

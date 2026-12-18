@@ -1,37 +1,37 @@
 ---
 name: vn-nd30-document-engine
-description: Formats, builds, audits, and exports Vietnamese administrative documents (.docx and A4 HTML) conforming to Nghi dinh 30/2020/ND-CP using zero-dependency Python 3.12 stdlib OOXML, Node.js v26, Bash, and PowerShell. Use when generating Quyet dinh, Cong van, Thong bao, To trinh, Bao cao, or auditing .docx files for ND 30 layout compliance.
+description: Định dạng, khởi tạo, kiểm định và xuất văn bản hành chính Việt Nam (.docx và HTML khổ A4) tuân thủ Nghị định 30/2020/NĐ-CP bằng Python 3.12 stdlib OOXML, Node.js v26, Bash và PowerShell không cần thư viện ngoài. Sử dụng khi tạo Quyết định, Công văn, Thông báo, Tờ trình, Báo cáo hoặc kiểm định thể thức file .docx.
 ---
 
-# vn-nd30-document-engine
+# Động cơ Văn bản Hành chính Chuẩn Nghị định 30/2020/NĐ-CP (`vn-nd30-document-engine`)
 
-Zero-dependency formatting and compliance engine for Vietnamese administrative documents under **Nghi dinh 30/2020/ND-CP**.
+Công cụ định dạng và kiểm định thể thức văn bản hành chính Việt Nam theo **Nghị định 30/2020/NĐ-CP** không phụ thuộc thư viện ngoài.
 
-## When to Use
+## Khi nào sử dụng
 
-- Building A4 `.docx` files (`Quyet dinh`, `Cong van`, `Thong bao`, `To trinh`, `Bao cao`, `Bien ban`) with `Quoc hieu & Tieu ngu`, `Ten co quan`, `So/ky hieu`, `Dia danh & ngay thang`, `Noi dung`, `Noi nhan`, and `Chu ky`.
-- Auditing an existing `.docx` file for Nghi dinh 30/2020/ND-CP page size, margins, `Times New Roman` font, `13pt - 14pt` body size, and top-center page numbering (`differentFirstPage`).
-- Exporting an A4 HTML print preview from a structured JSON document specification.
+- Tạo file `.docx` khổ A4 (`Quyết định`, `Công văn`, `Thông báo`, `Tờ trình`, `Báo cáo`, `Biên bản`) đầy đủ `Quốc hiệu và Tiêu ngữ`, `Tên cơ quan`, `Số/ký hiệu`, `Địa danh và ngày tháng`, `Nội dung`, `Nơi nhận` và `Chữ ký`.
+- Kiểm định file `.docx` có sẵn theo Nghị định 30/2020/NĐ-CP về khổ giấy, căn lề, phông chữ `Times New Roman`, cỡ chữ `13pt - 14pt` và đánh số trang căn giữa phía trên (`differentFirstPage`).
+- Xuất bản xem trước HTML khổ A4 để in ấn từ file JSON đặc tả văn bản có cấu trúc.
 
-## Workflow
+## Quy trình thực hiện
 
-1. **Prepare or validate JSON spec** (see `templates/sample-quyet-dinh.json` and `references/administrative-document-types.md`):
+1. **Chuẩn bị hoặc kiểm tra JSON đặc tả** (xem `templates/sample-quyet-dinh.json` và `references/administrative-document-types.md`):
    ```bash
    node scripts/nd30_spec_check.ts -i templates/sample-quyet-dinh.json
    ```
-2. **Build `.docx` using pure Python stdlib OOXML** (no `python-docx`):
+2. **Tạo file `.docx` bằng Python stdlib OOXML thuần** (không cần `python-docx`):
    ```bash
    python scripts/build_nd30_docx.py -i templates/sample-quyet-dinh.json -o out.docx
    ```
-3. **Audit `.docx` compliance**:
+3. **Kiểm định tuân thủ thể thức `.docx`**:
    ```bash
    python scripts/audit_nd30_docx.py out.docx
    ```
-4. **Optional A4 HTML print preview**:
+4. **Xuất HTML khổ A4 xem trước (tùy chọn)**:
    ```bash
    node scripts/nd30_html_export.js -i templates/sample-quyet-dinh.json -o preview.html
    ```
 
-## Layout Rules Reference
+## Tài liệu quy chuẩn bố cục
 
-See `references/nd30-2020-layout-spec.md` for full OOXML twip measurements, margin ranges, typography, and header/footer rules.
+Xem `references/nd30-2020-layout-spec.md` để biết đầy đủ thông số OOXML twips, khoảng lề hợp lệ, quy tắc phông chữ và đầu trang/chân trang.
