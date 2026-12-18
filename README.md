@@ -46,3 +46,6 @@ node scripts/nd30_html_export.js -i templates/sample-quyet-dinh.json -o preview.
 ## Giấy phép
 
 Giấy phép MIT (c) 2026 Cộng đồng Doanh nghiệp Việt Nam (VBC).
+
+## Hệ sinh thái AI Skill VBC
+- Khám phá và cài đặt nhanh toàn bộ **1.166+ AI Skill** của VBC tại: [vbc-skill-cli](https://github.com/vbc-official/vbc-skill-cli)
